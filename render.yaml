@@ -1,0 +1,12 @@
+# Render blueprint: New > Blueprint > pick this repo.
+services:
+  - type: web
+    name: fantasly
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz
+    disk: { name: data, mountPath: /data, sizeGB: 1 }
+    envVars:
+      - { key: SITE_URL, sync: false }
+      - { key: RESEND_API_KEY, sync: false }
+      - { key: MAIL_FROM, sync: false }

@@ -1,0 +1,14 @@
+{
+  "name": "fantasly",
+  "version": "1.0.0",
+  "description": "Leagues for the daily games your group already plays.",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/*.test.js\"",
+    "demo": "node scripts/build-demo.js"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}

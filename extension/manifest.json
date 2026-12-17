@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "fantas.ly Sync",
+  "version": "1.0.0",
+  "description": "Sends your daily game results to your fantas.ly leagues. Never sees your passwords.",
+  "permissions": ["storage", "alarms", "scripting", "activeTab"],
+  "host_permissions": ["https://www.nytimes.com/*", "https://fantasly.example/*"],
+  "optional_host_permissions": ["https://*/*"],
+  "background": { "service_worker": "background.js", "scripts": ["background.js"], "type": "module" },
+  "browser_specific_settings": { "gecko": { "id": "sync@fantasly", "strict_min_version": "128.0" }, "gecko_android": { "strict_min_version": "128.0" } },
+  "action": { "default_popup": "popup.html", "default_title": "fantas.ly Sync" },
+  "icons": { "128": "icon.png" },
+  "content_scripts": [
+    { "matches": ["https://fantasly.example/*"], "js": ["site.js"], "run_at": "document_start" },
+    { "matches": ["https://www.nytimes.com/games/*", "https://www.nytimes.com/puzzles/*", "https://www.nytimes.com/crosswords/*", "https://krillion.io/*", "https://*.krillion.io/*", "https://maptap.gg/*", "https://www.maptap.gg/*", "https://www.linkedin.com/games/*", "https://worldle.teuteuf.fr/*", "https://globle-game.com/*", "https://travle.earth/*", "https://timeguessr.com/*", "https://framed.wtf/*", "https://guessthe.game/*", "https://bandle.app/*", "https://contexto.me/*", "https://www.merriam-webster.com/games/*", "https://nerdlegame.com/*", "https://wafflegame.net/*", "https://www.britannica.com/games/*", "https://oec.world/*", "https://www.immaculategrid.com/*"],
+      "js": ["hook.js"], "run_at": "document_start", "world": "MAIN" },
+    { "matches": ["https://www.nytimes.com/games/*", "https://www.nytimes.com/puzzles/*", "https://www.nytimes.com/crosswords/*", "https://krillion.io/*", "https://*.krillion.io/*", "https://maptap.gg/*", "https://www.maptap.gg/*", "https://www.linkedin.com/games/*", "https://worldle.teuteuf.fr/*", "https://globle-game.com/*", "https://travle.earth/*", "https://timeguessr.com/*", "https://framed.wtf/*", "https://guessthe.game/*", "https://bandle.app/*", "https://contexto.me/*", "https://www.merriam-webster.com/games/*", "https://nerdlegame.com/*", "https://wafflegame.net/*", "https://www.britannica.com/games/*", "https://oec.world/*", "https://www.immaculategrid.com/*"],
+      "js": ["relay.js"], "run_at": "document_start" }
+  ]
+}
