@@ -14,20 +14,22 @@ npm run demo     # dist/demo.html, a single-page demo with made-up friends
 
 ## Put it online
 
-It is one Node process with a SQLite file, so it needs a host with a persistent disk (Render, Fly, Railway or any VPS). It will not run on Netlify or Vercel, which wipe the disk.
+**Free: Cloudflare Workers.** `wrangler.jsonc` sets everything up, including the database. In the Cloudflare dashboard choose Workers & Pages, Create application, GitHub, then this repo, and keep the name `fantasly`. Every push to `main` goes live. From a computer, `npx wrangler deploy` does the same. No settings are needed to start; add the ones below under the Worker's Settings.
 
-With Render: push this folder to GitHub, choose New, then Blueprint, and pick the repo. `render.yaml` sets up the server and disk.
+**Paid: any Node host with a persistent disk** (Render, Fly, Railway, a VPS). `render.yaml` sets it up on Render. Free Render plans, Netlify and Vercel will not work, because they wipe the disk.
+
+`host/app.js` is the site itself. `server.js` runs it on Node and `host/worker.js` on Cloudflare.
 
 | Setting | What it does |
 | --- | --- |
-| `SITE_URL` | Your address, such as `https://fantas.ly`. Set this first. The extension and emails use it. |
+| `SITE_URL` | Your address, such as `https://fantas.ly`. Needed on Node hosts. Cloudflare works it out from the address people visit. |
 | `RESEND_API_KEY` | From resend.com. Turns on password resets and 7 pm reminders. Without it, reset links only print in the server log. |
 | `MAIL_FROM` | Sender, such as `fantas.ly <hi@fantas.ly>`. The domain must be verified in Resend. |
 | `STORE_URL` | The extension's Chrome Web Store page, once published. |
 | `SHORTCUT_URL` | An iCloud link to a ready-made iPhone Shortcut, so players don't build their own. Make it once from the steps on the Auto-sync page, with the key as an import question, then share it from the Shortcuts app. |
 | `DB_FILE` | Where the database lives. Defaults to `./data/fantasly.db`. |
 
-Back up the database file. It is the whole app.
+On a Node host, back up the database file. It is the whole app.
 
 ## How scores get in
 
