@@ -42,7 +42,7 @@ export function createSite({ store, files, env = {}, site = '', now = Date.now, 
         return json(r.status, r.data, out);
       }
       if (method !== 'GET' && method !== 'HEAD') return send(405, 'Method not allowed', 'text/plain');
-      if (p === '/config.json') return json(200, Object.fromEntries([['store', 'STORE_URL'], ['shortcut', 'SHORTCUT_URL']].map(([k, v]) => [k, /^https:\/\//.test(env[v] || '') ? env[v] : null])));
+      if (p === '/config.json') return json(200, { mail: !!env.RESEND_API_KEY, ...Object.fromEntries([['store', 'STORE_URL'], ['shortcut', 'SHORTCUT_URL']].map(([k, v]) => [k, /^https:\/\//.test(env[v] || '') ? env[v] : null])) });
       if (p === '/extension.zip') return send(200, zip(pointed(files.extension(), origin)), 'application/zip', { 'content-disposition': 'attachment; filename="fantasly-sync.zip"' });
       if (p === '/' || p === '/share' || p === '/index.html' || p.startsWith('/j/')) {
         const i = p.startsWith('/j/') && svc.invite(p.slice(3, 12)), t = i ? `${i.from} wants you in ${i.name}` : 'fantas.ly', d = i ? `A ${i.game} league. Join and play.` : 'Start a league for any daily game with your friends.';

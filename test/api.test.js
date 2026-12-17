@@ -107,3 +107,4 @@ test("Krillion: must be the commissioner's friend, scores come from that friends
   assert.equal((await N('POST', '/friends', list('2027-02-20', {}), hx)).s, 409); assert.equal((await X('POST', '/friends', list('2027-03-01', {}))).s, 401);
 });
 test('extension zip and pages serve; traversal does not', async () => { const z = await fetch(base + '/extension.zip'); assert.equal(Buffer.from(await z.arrayBuffer()).subarray(0, 2).toString(), 'PK'); for (const p of ['/..%2fserver.js', '/core/../server.js', '/package.json', '/data']) assert.equal((await fetch(base + p)).status, 404, p); });
+test('the site says whether it can send email', async () => { assert.equal((await (await fetch(base + '/config.json')).json()).mail, false); });
